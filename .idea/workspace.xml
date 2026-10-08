@@ -1,29 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="32563a40-8150-40f3-b8ed-ab86ba7fe395" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/valentina.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/.env" beforeDir="false" />
+    <list default="true" id="32563a40-8150-40f3-b8ed-ab86ba7fe395" name="Changes" comment="refactor system">
+      <change afterPath="$PROJECT_DIR$/src/core/artificial_intellegence.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/core/configuration.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/tools/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/view/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/view/dashboard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.882702996290675" />
+      <entry key="MS500" value="1.978561260178041" />
+      <entry key="S2" value="2.526885423677087" />
+      <entry key="S5" value="3.917768970404496" />
+      <entry key="S10" value="5.902284040395544" />
+      <entry key="S30" value="13.898456727066948" />
+      <entry key="S60" value="21.31302777998226" />
+      <entry key="M2" value="30.462357546453546" />
+      <entry key="M5" value="45.59647440428454" />
+      <entry key="M10" value="62.613620237490174" />
+      <entry key="M15" value="75.07910714633886" />
+      <entry key="M30" value="95.85570582523472" />
+      <entry key="H1" value="111.36665825309625" />
+      <entry key="H2" value="120.93848468678799" />
+      <entry key="H4" value="126.26802030352957" />
+      <entry key="D1" value="131.0153458093627" />
+      <entry key="W1" value="131.85859828095766" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="4.963097922345311E-94" />
+      <entry key="MS500" value="2.1834867899356576E-19" />
+      <entry key="S2" value="2.161661273622402E-5" />
+      <entry key="S5" value="0.013611784252222824" />
+      <entry key="S10" value="0.11666956291861844" />
+      <entry key="S30" value="0.4922070879024046" />
+      <entry key="S60" value="0.7835272871488306" />
+      <entry key="M2" value="1.2489317663256736" />
+      <entry key="M5" value="2.2826794428726718" />
+      <entry key="M10" value="4.103363291259779" />
+      <entry key="M15" value="5.6341758541968545" />
+      <entry key="M30" value="8.293066245068871" />
+      <entry key="H1" value="10.308747535206592" />
+      <entry key="H2" value="11.55679289329068" />
+      <entry key="H4" value="12.252133181723625" />
+      <entry key="D1" value="12.871537483203388" />
+      <entry key="W1" value="12.981552402688568" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.2593387324868042" />
+      <entry key="MS500" value="1.7916575969541293" />
+      <entry key="S2" value="2.4250398720783988" />
+      <entry key="S5" value="3.7883241696346506" />
+      <entry key="S10" value="5.855231593265236" />
+      <entry key="S30" value="14.220256106913757" />
+      <entry key="S60" value="21.956609866943907" />
+      <entry key="M2" value="31.605386624715415" />
+      <entry key="M5" value="47.81171273749447" />
+      <entry key="M10" value="66.66836365850502" />
+      <entry key="M15" value="80.67358378610847" />
+      <entry key="M30" value="104.12292354064219" />
+      <entry key="H1" value="121.66027249088245" />
+      <entry key="H2" value="132.4870351825039" />
+      <entry key="H4" value="138.51584505700978" />
+      <entry key="D1" value="143.88613751098904" />
+      <entry key="W1" value="144.8400434414439" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 3,
   "fromUser": false
 }]]></component>
   <component name="ProjectId" id="3KQeKid5NyF5jxmn6sPgQRMGYxB" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -31,6 +102,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.configuration.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
@@ -39,6 +111,11 @@
     "git-widget-placeholder": "master",
     "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "/home/darkglitch/Projects/DarkGlitch",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
     "to.speed.mode.migration.done": "true"
   }
@@ -57,8 +134,27 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1791494157060</updated>
-      <workItem from="1791494158743" duration="5000" />
+      <workItem from="1791494158743" duration="2309000" />
     </task>
+    <task id="LOCAL-00001" summary="refactor system">
+      <option name="closed" value="true" />
+      <created>1791494332692</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1791494332693</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="refactor system" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor system" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/valentina$configuration.coverage" NAME="configuration Coverage Results" MODIFIED="1791495334686" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/core" />
   </component>
 </project>
