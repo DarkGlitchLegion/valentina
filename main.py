@@ -36,7 +36,7 @@ def parse_args(argv=None):
 def main():
     try:
         args = parse_args()
-        
+
         if args.action == "setup":
             create_configuration()
         elif args.action == "cli":
@@ -45,6 +45,7 @@ def main():
         else:
             print("No action specified. Try using -setup or -cli")
     except Exception as e:
+
         print(f"Error: {e}")
 
 if __name__ == "__main__":
