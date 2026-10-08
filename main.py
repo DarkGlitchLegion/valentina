@@ -1,33 +1,16 @@
-from __future__ import annotations
-from app.core.factory import LLMFactory
-from app.memory.conversation import ConversationMemory
-from app.memory.project import ProjectMemory
-from app.pipeline.context import PipelineContext
-from app.pipeline.pipeline import Pipeline
-from app.tool import registry
+# This is a sample Python script.
+
+# Press Shift+F10 to execute it or replace it with your code.
+# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
 
 
-def create_pipeline() -> Pipeline:
-    memory = ConversationMemory()
+def print_hi(name):
+    # Use a breakpoint in the code line below to debug your script.
+    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
 
-    context = PipelineContext(
-        llm=LLMFactory.create(),
-        conversation=memory,
-        project=ProjectMemory(),
-    )
-    return Pipeline(context, registry=registry)
 
-def main() -> None:
-    pipeline = create_pipeline()
-    while True:
-        print("\n\n")
-        ask = input("Ask: ")
-        
-        if ask == "exit":
-            break
+# Press the green button in the gutter to run the script.
+if __name__ == '__main__':
+    print_hi('PyCharm')
 
-        response = pipeline.run(ask)
-        print("Answer: ", response.content)
-
-if __name__ == "__main__":
-    main()
+# See PyCharm help at https://www.jetbrains.com/help/pycharm/
