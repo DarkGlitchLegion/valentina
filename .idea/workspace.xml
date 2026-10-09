@@ -4,15 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="32563a40-8150-40f3-b8ed-ab86ba7fe395" name="Changes" comment="refactor system">
-      <change afterPath="$PROJECT_DIR$/src/core/artificial_intellegence.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/core/configuration.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/tools/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/view/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/view/dashboard.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-    </list>
+    <list default="true" id="32563a40-8150-40f3-b8ed-ab86ba7fe395" name="Changes" comment="refactor system" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -28,6 +20,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "DarkGlitchLegion"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/DarkGlitchLegion/valentina.git",
+    "accountId": "c98e2a4f-622e-459e-b30c-c4ce5795a9d9"
+  }
+}]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.882702996290675" />
@@ -87,10 +91,10 @@
       <entry key="W1" value="144.8400434414439" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3KQeKid5NyF5jxmn6sPgQRMGYxB" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
@@ -110,7 +114,7 @@
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "master",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "/home/darkglitch/Projects/DarkGlitch",
+    "last_opened_file_path": "/home/darkglitch/Projects/DarkGlitch/diggie",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -135,6 +139,7 @@
       <option name="presentableId" value="Default" />
       <updated>1791494157060</updated>
       <workItem from="1791494158743" duration="2309000" />
+      <workItem from="1791507859942" duration="12000" />
     </task>
     <task id="LOCAL-00001" summary="refactor system">
       <option name="closed" value="true" />
