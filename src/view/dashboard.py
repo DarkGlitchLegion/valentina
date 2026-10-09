@@ -12,29 +12,6 @@ class Dashboard(App):
         Static {
             background: transparent
         }
-        .header-container {
-            height: auto;
-            align: left middle;
-        }
-        .logo-widget {
-            width: auto;
-            height: auto;
-        }
-        .title-widget {
-            width: auto;
-            height: auto;
-            text-style: bold;
-            color: $accent;
-            margin-left: 2;
-            content-align: left middle;
-        }
-        .description-widget {
-            width: auto;
-            height: auto;
-            color: $text-muted;
-            margin-left: 4;
-            content-align: left middle;
-        }
         #chat-log {
             height: 1fr;
             margin: 1 2;
@@ -43,6 +20,7 @@ class Dashboard(App):
         }
         Input {
             dock: bottom;
+            margin: 1 2;
         }
     """
     def __init__(self):
@@ -50,15 +28,7 @@ class Dashboard(App):
         self.ai = ArtificialIntelligence()
 
     def compose(self):
-        with Horizontal(classes="header-container"):
-            yield Static(banner.logo(), classes="logo-widget")
-            yield Static("Valentina", classes="title-widget")
-
-        yield Static("Ability Mimicry Framework", classes="description-widget")
-        yield Static("Inspired by Valentina & Hermes", classes="description-widget")
-        yield Static("Designed for authorized security testing. Capture, analyze, and replicate functionalities", classes="description-widget")
-
-        # Adding back the RichLog, but configuring it for better visibility
+        # Removed header, logo, and descriptions to maximize space for the chat log
         yield RichLog(id="chat-log", highlight=True, markup=True)
         yield Input(placeholder="Ask Valentina something...")
 
