@@ -17,7 +17,7 @@ class ArtificialIntelligence:
         try:
             response = self.client.chat.completions.create(
                 model=self.settings.model,
-                message=[
+                messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": prompt}
                 ]
