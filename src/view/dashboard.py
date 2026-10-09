@@ -1,5 +1,5 @@
 from textual.app import App
-from textual.widgets import Static, Input
+from textual.widgets import Static, Input, RichLog
 from textual.containers import Horizontal
 from src.view import banner
 from src.core.artificial_intelligence import ArtificialIntelligence
@@ -35,6 +35,12 @@ class Dashboard(App):
             margin-left: 4;
             content-align: left middle;
         }
+        #chat-log {
+            height: 1fr;
+            margin: 1 2;
+            border: tall $primary;
+            overflow-y: scroll;
+        }
         Input {
             dock: bottom;
         }
@@ -52,6 +58,8 @@ class Dashboard(App):
         yield Static("Inspired by Valentina & Hermes", classes="description-widget")
         yield Static("Designed for authorized security testing. Capture, analyze, and replicate functionalities", classes="description-widget")
 
+        # Adding back the RichLog, but configuring it for better visibility
+        yield RichLog(id="chat-log", highlight=True, markup=True)
         yield Input(placeholder="Ask Valentina something...")
 
     async def on_input_submitted(self, event: Input.Submitted):
@@ -59,22 +67,17 @@ class Dashboard(App):
         if not user_text:
             return
 
+        log = self.query_one("#chat-log", RichLog)
         input_widget = event.input
         input_widget.value = ""
 
-        # Since we are in a TUI, we use notify() to show progress
-        # and a log file for the actual content you want to copy.
-        self.notify("Valentina is thinking...", title="AI Status")
+        log.write(f"[bold cyan]You:[/bold cyan] {user_text}")
+        log.write("[bold magenta]Valentina is thinking...[/bold magenta]")
 
         response = await self.ai.chat(
             prompt=user_text,
             system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry."
         )
 
-        # Save the response to a file so you can copy it easily from any editor
-        with open("valentina_responses.txt", "a", encoding="utf-8") as f:
-            f.write(f"\nUser: {user_text}\n")
-            f.write(f"Valentina: {response.content}\n")
-            f.write("-" * 40 + "\n")
-
-        self.notify("Response saved to valentina_responses.txt", title="Success")
+        log.write(f"[bold magenta]Valentina:[/bold magenta] {response.content}")
+        log.write("-" * 20)
