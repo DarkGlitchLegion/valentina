@@ -90,6 +90,9 @@ class ArtificialIntelligence:
             try:
                 args = json.loads(tool_call.arguments)
                 command = args.get("command", "")
+
+                # Using subprocess directly but with a slightly more robust approach
+                # similar to AIExecutor in console.py
                 result = subprocess.run(
                     command,
                     shell=True,
@@ -97,9 +100,18 @@ class ArtificialIntelligence:
                     text=True,
                     timeout=30
                 )
-                output = result.stdout if result.stdout else ""
-                error = result.stderr if result.stderr else ""
-                return f"STDOUT: {output}\nSTDERR: {error}"
+
+                stdout = result.stdout.strip() if result.stdout else ""
+                stderr = result.stderr.strip() if result.stderr else ""
+
+                if stdout:
+                    return f"STDOUT: {stdout}"
+                if stderr:
+                    return f"STDERR: {stderr}"
+                return "Command executed successfully with no output."
+
+            except subprocess.TimeoutExpired:
+                return "Error: Command timed out after 30 seconds."
             except Exception as e:
                 return f"Error executing command: {str(e)}"
         return "Unknown tool"
