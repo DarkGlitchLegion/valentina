@@ -1,6 +1,6 @@
 from textual.app import App
 from textual.widgets import Static, Input
-from textual.containers import Horizontal, VerticalScroll
+from textual.containers import Horizontal
 from src.view import banner
 from src.core.artificial_intelligence import ArtificialIntelligence
 
@@ -62,14 +62,19 @@ class Dashboard(App):
         input_widget = event.input
         input_widget.value = ""
 
-        # Print directly to terminal stdout so it's easily copyable and outside any TUI box
-        print(f"\n[You]: {user_text}")
-        print("\nValentina is thinking...")
+        # Since we are in a TUI, we use notify() to show progress
+        # and a log file for the actual content you want to copy.
+        self.notify("Valentina is thinking...", title="AI Status")
 
         response = await self.ai.chat(
             prompt=user_text,
             system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry."
         )
 
-        print(f"\n[Valentina]:\n{response.content}\n")
-        print("-" * 40)
+        # Save the response to a file so you can copy it easily from any editor
+        with open("valentina_responses.txt", "a", encoding="utf-8") as f:
+            f.write(f"\nUser: {user_text}\n")
+            f.write(f"Valentina: {response.content}\n")
+            f.write("-" * 40 + "\n")
+
+        self.notify("Response saved to valentina_responses.txt", title="Success")
