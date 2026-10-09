@@ -20,6 +20,12 @@ AGENT_ENABLE_TOOL_CALLING=true
 #MEMORY
 MEMORY_ENABLED=true
 MEMORY_PATH=~/.valentina/memories/
+MEMORY_APPROVED_DIRS=~/.valentina/memories/
+MEMORY_INDEX_PATH=~/.valentina/cache/memory.sqlite3
+MEMORY_TOP_K=5
+MEMORY_CONTEXT_CHARS=6000
+# Persistent context stays out of remote AI requests unless explicitly enabled.
+MEMORY_ALLOW_EXTERNAL_CONTEXT=false
 
 #SKILL
 SKILL_ENABLED=true
@@ -30,7 +36,7 @@ LOG_DIR=~/.valentina/logs/
 
 #SECURITY
 AGENT_REQUIRE_APPROVAL=true
-AGENT_ALLOW_SHELL=true
+AGENT_ALLOW_SHELL=false
 """
 
 

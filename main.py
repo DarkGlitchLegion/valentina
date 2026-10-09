@@ -1,7 +1,7 @@
 import sys
 import argparse
 from src.core.configuration import create_configuration
-from src.view.dashboard import Dashboard
+from src.tools.installer import install_pentest_tools
 
 
 
@@ -17,18 +17,18 @@ def parse_args(argv=None):
     aliases = {
         "-setup": "setup",
         "-cli": "cli",
+        "-install": "install",
     }
 
     if action not in aliases:
         parser.error(f"Unknown action: {action}")
 
     resolve_action = aliases[action]
-    command_parser = argparse.ArgumentParser(prog=f"main.py {action}")
-
-    if resolve_action == "setup":
-        pass
-    elif resolve_action == "cli":
-        pass
+    if resolve_action == "install":
+        if args != ["tools"]:
+            parser.error("Usage: python main.py -install tools")
+    elif args:
+        parser.error(f"Unexpected arguments for {action}: {' '.join(args)}")
     return argparse.Namespace(action=resolve_action)
 
 
@@ -40,10 +40,14 @@ def main():
         if args.action == "setup":
             create_configuration()
         elif args.action == "cli":
+            from src.view.dashboard import Dashboard
+
             app = Dashboard()
             app.run()
+        elif args.action == "install":
+            install_pentest_tools()
         else:
-            print("No action specified. Try using -setup or -cli")
+            print("No action specified. Try -setup, -cli, or -install tools")
     except Exception as e:
 
         print(f"Error: {e}")
