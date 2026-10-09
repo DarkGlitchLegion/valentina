@@ -57,6 +57,7 @@ class Dashboard(App):
         yield Static("Inspired by Valentina & Hermes", classes="description-widget")
         yield Static("Designed for authorized security testing. Capture, analyze, and replicate functionalities", classes="description-widget")
 
+        # We keep RichLog for history, but will print the final response to the real terminal stdout
         yield RichLog(id="chat-log", highlight=True, markup=True)
         yield Input(placeholder="Ask Valentina something...")
 
@@ -71,16 +72,18 @@ class Dashboard(App):
         log.write(f"[bold cyan]You:[/bold cyan] {user_text}")
         input_widget.value = ""
 
-        # Write thinking message
         log.write("[bold magenta]Valentina is thinking...[/bold magenta]")
 
-        # Calling the async chat method from your core
         response = await self.ai.chat(
             prompt=user_text,
             system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry."
         )
 
+        # 1. Log it in the dashboard for history
         log.write(f"[bold magenta]Valentina:[/bold magenta] {response.content}")
+
+        # 2. Print it to the actual terminal stdout so you can copy it easily
+        print(f"\n--- Valentina Response ---\n{response.content}\n--------------------------\n")
 
 
 
