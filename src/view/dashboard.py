@@ -60,7 +60,11 @@ class Dashboard(App):
         # Use the new tool-enabled chat method
         response = await self.ai.chat_with_tools(
             prompt=user_text,
-            system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry.",
+            system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry. "
+                           "You have direct access to the system console via the 'execute_command' tool. "
+                           "When a user asks about system features, files, or hardware, DO NOT give generic advice. "
+                           "Instead, use the 'execute_command' tool to run the appropriate shell commands (like lscpu, free -h, uname -a, etc.) "
+                           "and report the actual real-time results from the computer.",
             on_tool_call=handle_tool_call
         )
 
