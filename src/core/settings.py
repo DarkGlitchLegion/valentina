@@ -18,30 +18,6 @@ class Settings():
     base_url: str
     max_step: int
     max_timeout: int
-    
-    @property
-    def get_api_key(self):
-        return self.api_key
-
-    @property
-    def get_model(self):
-        return self.model
-
-    @property
-    def get_provider(self):
-        return self.provider
-
-    @property
-    def get_base_url(self):
-        return self.base_url
-
-    @property
-    def get_max_step(self):
-        return self.max_step
-
-    @property
-    def get_max_timeout(self):
-        return self.max_timeout
 
 
 def required(name: str) -> str:
@@ -54,7 +30,16 @@ def required(name: str) -> str:
 def get_settings() -> Settings:
     api_key = required("AI_API_KEY")
     model = required("AI_MODEL")
-    provider: required("AI_PROVIDER")
-    base_url: required("AI_BASE_URL")
+    provider = required("AI_PROVIDER")
+    base_url = required("AI_BASE_URL")
     max_step = required("AGENT_MAX_STEP")
     max_timeout = required("AGENT_MAX_TIMEOUT")
+
+    return Settings(
+        api_key=api_key,
+        model=model,
+        provider=provider,
+        base_url=base_url,
+        max_step=int(max_step),
+        max_timeout=int(max_timeout)
+    )

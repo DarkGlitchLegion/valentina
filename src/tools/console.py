@@ -25,7 +25,7 @@ class AIExecutor:
             )
             cmj_obj.output = result.stdout.strip()
         except subprocess.CalledProcessError as e:
-            cmj_obj.error = stderr.strip()
+            cmj_obj.error = e.stderr.strip() if e.stderr else "Command failed"
 
         return cmj_obj
 
@@ -34,7 +34,8 @@ class TerminalAgent:
         self.client = ai_client
 
     def plan_and_run(self, prompt: str) -> AICommand:
-        settings = Settings()
+        from src.core.settings import get_settings
+        settings = get_settings()
 
         cmd = AICommand(prompt=prompt)
 
@@ -44,13 +45,12 @@ class TerminalAgent:
             "Return only the plain text command string. No markdown block formatting."
         )
 
-        response = self.client.models.generate_content(
-            model=settings.get_model,
-            contents=cmd.prompt,
-            config={"system_instruction": system_instruction},
+        response = self.client.chat(
+            prompt=cmd.prompt,
+            system_prompt=system_instruction
         )
-        
-        cmd.raw_command = response.text.strip()
+
+        cmd.raw_command = response.content.strip() if response.content else ""
 
         return AIExecutor.execute(cmd)
 

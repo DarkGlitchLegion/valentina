@@ -1,5 +1,5 @@
-from dataclasses import dataclass
-from src.model.tool_call import TallCall
+from dataclasses import dataclass, field
+from src.model.tool_call import ToolCall
 from src.model.usage import Usage
 
 @dataclass(frozen=True)
