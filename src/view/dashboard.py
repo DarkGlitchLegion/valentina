@@ -47,9 +47,21 @@ class Dashboard(App):
         log.write(f"[bold cyan]You:[/bold cyan] {wrapped_user_text}")
         log.write("[bold magenta]Valentina is thinking...[/bold magenta]")
 
-        response = await self.ai.chat(
+        # Define a callback to show the user which command is being run
+        def handle_tool_call(tool_call):
+            import json
+            try:
+                args = json.loads(tool_call.arguments)
+                cmd = args.get("command", "unknown")
+                log.write(f"[bold yellow]Executing command:[/bold yellow] {cmd}")
+            except:
+                log.write("[bold yellow]Executing a command...[/bold yellow]")
+
+        # Use the new tool-enabled chat method
+        response = await self.ai.chat_with_tools(
             prompt=user_text,
-            system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry."
+            system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry.",
+            on_tool_call=handle_tool_call
         )
 
         # Wrap AI response to prevent horizontal scrolling
