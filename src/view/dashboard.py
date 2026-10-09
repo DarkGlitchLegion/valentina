@@ -1,5 +1,5 @@
 from textual.app import App
-from textual.widgets import Static, Input, RichLog
+from textual.widgets import Static, Input
 from textual.containers import Horizontal, VerticalScroll
 from src.view import banner
 from src.core.artificial_intelligence import ArtificialIntelligence
@@ -35,11 +35,6 @@ class Dashboard(App):
             margin-left: 4;
             content-align: left middle;
         }
-        #chat-log {
-            height: 1fr;
-            margin: 1 2;
-            border: tall $primary;
-        }
         Input {
             dock: bottom;
         }
@@ -57,8 +52,6 @@ class Dashboard(App):
         yield Static("Inspired by Valentina & Hermes", classes="description-widget")
         yield Static("Designed for authorized security testing. Capture, analyze, and replicate functionalities", classes="description-widget")
 
-        # We keep RichLog for history, but will print the final response to the real terminal stdout
-        yield RichLog(id="chat-log", highlight=True, markup=True)
         yield Input(placeholder="Ask Valentina something...")
 
     async def on_input_submitted(self, event: Input.Submitted):
@@ -66,27 +59,17 @@ class Dashboard(App):
         if not user_text:
             return
 
-        log = self.query_one("#chat-log", RichLog)
         input_widget = event.input
-
-        log.write(f"[bold cyan]You:[/bold cyan] {user_text}")
         input_widget.value = ""
 
-        log.write("[bold magenta]Valentina is thinking...[/bold magenta]")
+        # Print directly to terminal stdout so it's easily copyable and outside any TUI box
+        print(f"\n[You]: {user_text}")
+        print("\nValentina is thinking...")
 
         response = await self.ai.chat(
             prompt=user_text,
             system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry."
         )
 
-        # 1. Log it in the dashboard for history
-        log.write(f"[bold magenta]Valentina:[/bold magenta] {response.content}")
-
-        # 2. Print it to the actual terminal stdout so you can copy it easily
-        print(f"\n--- Valentina Response ---\n{response.content}\n--------------------------\n")
-
-
-
-
-
-
+        print(f"\n[Valentina]:\n{response.content}\n")
+        print("-" * 40)
