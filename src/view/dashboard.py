@@ -3,6 +3,7 @@ from textual.widgets import Static, Input, RichLog
 from textual.containers import Horizontal
 from src.view import banner
 from src.core.artificial_intelligence import ArtificialIntelligence
+import textwrap
 
 class Dashboard(App):
     CSS = """
@@ -41,7 +42,9 @@ class Dashboard(App):
         input_widget = event.input
         input_widget.value = ""
 
-        log.write(f"[bold cyan]You:[/bold cyan] {user_text}")
+        # Wrap user text to prevent horizontal scrolling
+        wrapped_user_text = textwrap.fill(user_text, width=80)
+        log.write(f"[bold cyan]You:[/bold cyan] {wrapped_user_text}")
         log.write("[bold magenta]Valentina is thinking...[/bold magenta]")
 
         response = await self.ai.chat(
@@ -49,5 +52,7 @@ class Dashboard(App):
             system_prompt="You are Valentina, an expert in authorized security testing and ability mimicry."
         )
 
-        log.write(f"[bold magenta]Valentina:[/bold magenta] {response.content}")
+        # Wrap AI response to prevent horizontal scrolling
+        wrapped_response = textwrap.fill(response.content, width=80)
+        log.write(f"[bold magenta]Valentina:[/bold magenta] {wrapped_response}")
         log.write("-" * 20)
