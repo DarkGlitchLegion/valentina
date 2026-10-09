@@ -1,4 +1,6 @@
 import os
+import subprocess
+import json
 from openai import OpenAI
 from src.core.settings import get_settings
 from src.model.response import AIResponse
@@ -12,17 +14,44 @@ class ArtificialIntelligence:
             api_key=self.settings.api_key,
             base_url=self.settings.base_url
         )
+        self.tools = [
+            {
+                "type": "function",
+                "function": {
+                    "name": "execute_command",
+                    "description": "Executes a shell command on the local system and returns the output.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "command": {
+                                "type": "string",
+                                "description": "The shell command to run.",
+                            }
+                        },
+                        "required": ["command"],
+                    },
+                },
+            }
+        ]
 
-    async def chat(self, prompt: str, system_prompt: str | None) -> AIResponse:
+    async def chat(self, prompt: str, system_prompt: str | None, history=None) -> AIResponse:
+        if history is None:
+            history = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ]
+        else:
+            # If history is provided, the prompt is already included in the messages
+            history = history
+
         try:
             response = self.client.chat.completions.create(
                 model=self.settings.model,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": prompt}
-                ]
+                messages=history,
+                tools=self.tools,
+                tool_choice="auto"
             )
-            
+
             usage_data = response.usage
             usage = Usage(
                 prompt_tokens=usage_data.prompt_tokens,
@@ -40,7 +69,7 @@ class ArtificialIntelligence:
                     ))
 
             text_content = response.choices[0].message.content or ""
-            
+
             return AIResponse(
                 content=text_content,
                 model=self.settings.model,
@@ -56,3 +85,68 @@ class ArtificialIntelligence:
                 usage=Usage()
             )
 
+    def execute_tool(self, tool_call: ToolCall) -> str:
+        if tool_call.name == "execute_command":
+            try:
+                args = json.loads(tool_call.arguments)
+                command = args.get("command", "")
+                result = subprocess.run(
+                    command,
+                    shell=True,
+                    capture_output=True,
+                    text=True,
+                    timeout=30
+                )
+                output = result.stdout if result.stdout else ""
+                error = result.stderr if result.stderr else ""
+                return f"STDOUT: {output}\nSTDERR: {error}"
+            except Exception as e:
+                return f"Error executing command: {str(e)}"
+        return "Unknown tool"
+
+    async def chat_with_tools(self, prompt: str, system_prompt: str | None, on_tool_call=None) -> AIResponse:
+        messages = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": prompt}
+        ]
+
+        max_iterations = 5
+        for i in range(max_iterations):
+            response = await self.chat("", None, history=messages)
+
+            # Update history with AI's response (including tool calls)
+            ai_message = {
+                "role": "assistant",
+                "content": response.content,
+            }
+            if response.tool_calls:
+                ai_message["tool_calls"] = [
+                    {
+                        "id": tc.id,
+                        "type": "function",
+                        "function": {"name": tc.name, "arguments": json.dumps(json.loads(tc.arguments)) if isinstance(tc.arguments, str) else json.dumps(tc.arguments)}
+                    } for tc in response.tool_calls
+                ]
+            messages.append(ai_message)
+
+            if not response.tool_calls:
+                return response
+
+            # Execute tools
+            for tc in response.tool_calls:
+                if on_tool_call:
+                    on_tool_call(tc)
+
+                result = self.execute_tool(tc)
+                messages.append({
+                    "role": "tool",
+                    "tool_call_id": tc.id,
+                    "name": tc.name,
+                    "content": result
+                })
+
+        return AIResponse(
+            content="Max tool iterations reached without final answer.",
+            model=self.settings.model,
+            usage=Usage()
+        )
