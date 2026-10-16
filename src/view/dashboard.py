@@ -5,6 +5,7 @@ import shlex
 import threading
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urlsplit
 
@@ -25,12 +26,8 @@ from src.services.memory import MemoryStore, new_assessment_id
 
 
 SYSTEM_PROMPT = (
-    "You are Valentina, an educational assistant for authorized security testing. "
-    "Use get_system_info only for fixed, read-only information about this computer. "
-    "Never execute shell commands or start target scans from ordinary chat. "
-    "A target scan can only be started with the user's explicit /scan command and confirmation. "
-    "When users ask to scan a target in ordinary chat, explain that they must use /scan <URL-or-IP>."
-)
+    Path(__file__).resolve().parents[2] / "prompt" / "security.md"
+).read_text(encoding="utf-8")
 
 
 class Dashboard(App):
@@ -180,6 +177,18 @@ class Dashboard(App):
         self._set_activity("Valentina is thinking")
         self.scan_started_at = time.monotonic()
         log.write("[bold magenta]Valentina is thinking...[/bold magenta]")
+
+        def show_tool_call(tool_call):
+            section = tool_call.arguments.get("section", "unknown")
+            log.write(f"[bold yellow]Reading local system information: {section}[/bold yellow]")
+
+        def show_tool_result(_tool_call, result):
+            limit = 3000
+            visible_result = result[:limit]
+            if len(result) > limit:
+                visible_result += "\n… (tool output truncated in chat)"
+            log.write(Text(visible_result))
+
         memory_context = ""
         allow_context = self._can_send_memory_context()
         if self.memory_enabled and self.memory_store is not None and allow_context:
@@ -190,6 +199,8 @@ class Dashboard(App):
         response = await self.ai.chat_with_tools(
             user_text,
             SYSTEM_PROMPT,
+            on_tool_call=show_tool_call,
+            on_tool_result=show_tool_result,
             conversation_history=self.conversation_history if allow_context else [],
             memory_context=memory_context,
         )

@@ -40,7 +40,7 @@ def get_settings() -> Settings:
     model = required("AI_MODEL")
     provider = required("AI_PROVIDER")
     base_url = required("AI_BASE_URL")
-    max_step = required("AGENT_MAX_STEPS")
+    max_step = required("AGENT_MAX_STEP")
     max_timeout = required("AGENT_TIMEOUT")
 
     memory_path = Path(os.getenv("MEMORY_PATH", "~/.valentina/memories")).expanduser()

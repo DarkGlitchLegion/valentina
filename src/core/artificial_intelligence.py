@@ -1,11 +1,14 @@
 import json
 import asyncio
+import logging
 from openai import OpenAI
 from src.core.settings import get_settings
 from src.model.response import AIResponse
 from src.model.tool_call import ToolCall
 from src.model.usage import Usage
 from src.tools.console import AIExecutor
+
+logger = logging.getLogger(__name__)
 
 class ArtificialIntelligence:
     def __init__(self):
@@ -104,6 +107,7 @@ class ArtificialIntelligence:
         prompt: str,
         system_prompt: str | None,
         on_tool_call=None,
+        on_tool_result=None,
         conversation_history: list[dict] | None = None,
         memory_context: str = "",
     ) -> AIResponse:
@@ -128,7 +132,9 @@ class ArtificialIntelligence:
         messages.append({"role": "user", "content": user_content})
 
         max_iterations = 5
-        for _ in range(max_iterations):
+        seen_calls = set()
+        tool_results = []
+        for iteration in range(max_iterations):
             response = await self.chat("", None, history=messages)
 
             # Update history with AI's response (including tool calls)
@@ -151,10 +157,33 @@ class ArtificialIntelligence:
 
             # Execute tools
             for tc in response.tool_calls:
+                signature = json.dumps(
+                    {"name": tc.name, "arguments": tc.arguments},
+                    sort_keys=True,
+                    ensure_ascii=False,
+                )
+                if signature in seen_calls:
+                    logger.warning("Model repeated a tool call at iteration %s: %s", iteration + 1, tc.name)
+                    tool_results.append(
+                        f"The model repeated this tool request, so it was not run again: {tc.name} {tc.arguments}"
+                    )
+                    return AIResponse(
+                        content=(
+                            "I ran the available tool, but the AI kept requesting the same operation. "
+                            "Here are the results collected so far:\n\n" + "\n\n".join(tool_results)
+                        ),
+                        model=self.settings.model,
+                        usage=response.usage,
+                    )
+                seen_calls.add(signature)
                 if on_tool_call:
                     on_tool_call(tc)
 
                 result = self.execute_tool(tc)
+                logger.info("Tool %s completed (result length: %s characters)", tc.name, len(result))
+                tool_results.append(f"{tc.name} {tc.arguments}:\n{result}")
+                if on_tool_result:
+                    on_tool_result(tc, result)
                 messages.append({
                     "role": "tool",
                     "tool_call_id": tc.id,
@@ -163,7 +192,10 @@ class ArtificialIntelligence:
                 })
 
         return AIResponse(
-            content="Max tool iterations reached without final answer.",
+            content=(
+                "I reached the tool-call limit before the AI summarized the results. "
+                "Results collected:\n\n" + ("\n\n".join(tool_results) or "No tool results were produced.")
+            ),
             model=self.settings.model,
             usage=Usage()
         )
