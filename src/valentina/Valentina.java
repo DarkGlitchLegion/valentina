@@ -1,9 +1,12 @@
 package valentina;
+import view.MainView;
 
 public class Valentina {
 
     public static void main(String[] args) {
-        System.out.println("Hello World");
+        MainView main = new MainView();
+        
+        main.displayHelper();
     }
     
 }
