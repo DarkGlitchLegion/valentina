@@ -14,5 +14,14 @@ public class Target {
         this.id = UUID.randomUUID();
         this.url = url;
     }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+    
     
 }
