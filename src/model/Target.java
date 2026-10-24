@@ -22,6 +22,14 @@ public class Target {
     public String getUrl() {
         return url;
     }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
     
     
 }
