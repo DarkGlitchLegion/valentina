@@ -4,27 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="32563a40-8150-40f3-b8ed-ab86ba7fe395" name="Changes" comment="refactor system">
-      <change afterPath="$PROJECT_DIR$/core/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/core/artificial_intelligence.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/core/base.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/gain_access.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/maintain_access.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/recon.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/report.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/scanning.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/gain_access.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/maintain_access.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/recon.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/report.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/services/scanning.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/services/__init__.py" afterDir="false" />
-    </list>
+    <list default="true" id="32563a40-8150-40f3-b8ed-ab86ba7fe395" name="Changes" comment="refactor system" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

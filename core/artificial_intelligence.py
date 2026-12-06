@@ -36,8 +36,12 @@ def get_api_key(purpose: str) -> str:
 
 def get_groq_config(purpose: str) -> dict[str, str | int]:
     """Return the Groq settings for a workflow, including its dedicated key."""
+    api_key = get_api_key(purpose)
+    normalized_purpose = purpose.strip().lower().replace("-", "_").replace(" ", "_")
+    key_env = _API_KEY_ENV_BY_PURPOSE[normalized_purpose]
     return {
-        "api_key": get_api_key(purpose),
+        "api_key": api_key,
+        "api_key_env": key_env,
         "base_url": os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
         "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
         "timeout": int(os.getenv("GROQ_TIMEOUT", "120")),

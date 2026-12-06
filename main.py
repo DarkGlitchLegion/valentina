@@ -2,6 +2,7 @@ import argparse
 import json
 
 from core.database import SQLiteDatabase
+from core.base import GroqAPIError
 from services.knowledge import KnowledgeService
 from services.pipeline import CTFPipeline, DEFAULT_STAGES
 
@@ -52,12 +53,15 @@ def main() -> None:
         return
 
     pipeline = CTFPipeline(database=database)
-    if args.command == "ask":
-        print(pipeline.run_stage(args.stage, args.brief))
-        return
+    try:
+        if args.command == "ask":
+            print(pipeline.run_stage(args.stage, args.brief))
+            return
 
-    for stage, output in pipeline.build_challenge(args.brief).items():
-        print(f"\n## {stage.replace('_', ' ').title()}\n\n{output}")
+        for stage, output in pipeline.build_challenge(args.brief).items():
+            print(f"\n## {stage.replace('_', ' ').title()}\n\n{output}")
+    except GroqAPIError as exc:
+        parser.exit(1, f"Groq API request failed: {exc}\n")
 
 
 if __name__ == "__main__":
